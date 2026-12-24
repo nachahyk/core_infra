@@ -7,6 +7,9 @@ const _prefsKey = 'theme_mode';
 /// Holds the app's light/dark/system appearance choice and persists it so it
 /// survives a restart — the theme counterpart of [LocaleCubit]. Every
 /// mini-app's own light/dark theme (via `MiniAppThemeSwitcher`) follows it.
+///
+/// Defaults to light: the device's dark mode is only followed once the user
+/// picks "system" (on the welcome page or any profile page).
 class ThemeModeCubit extends Cubit<ThemeMode> {
   ThemeModeCubit(this._prefs) : super(_readPersisted(_prefs));
 
@@ -14,7 +17,7 @@ class ThemeModeCubit extends Cubit<ThemeMode> {
 
   static ThemeMode _readPersisted(SharedPreferences prefs) {
     final name = prefs.getString(_prefsKey);
-    return ThemeMode.values.firstWhere((mode) => mode.name == name, orElse: () => ThemeMode.system);
+    return ThemeMode.values.firstWhere((mode) => mode.name == name, orElse: () => ThemeMode.light);
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
