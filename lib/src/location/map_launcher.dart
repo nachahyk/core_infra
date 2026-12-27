@@ -1,8 +1,11 @@
 import 'package:url_launcher/url_launcher.dart';
 
-/// Opens OpenStreetMap (in the browser, or a maps app that handles the URL)
-/// centered on the given coordinates.
-Future<void> openLocationInMap(double latitude, double longitude) {
-  final uri = Uri.parse('https://www.openstreetmap.org/?mlat=$latitude&mlon=$longitude#map=17/$latitude/$longitude');
-  return launchUrl(uri, mode: LaunchMode.externalApplication);
-}
+/// The Google Maps link for a point: opens the Google Maps app on a phone
+/// that has it, otherwise Google Maps in the browser. Google's documented,
+/// key-free "Maps URLs" format.
+Uri googleMapsUri(double latitude, double longitude) =>
+    Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': '$latitude,$longitude'});
+
+/// Opens Google Maps (the app, or the website) at the given coordinates.
+Future<void> openLocationInMap(double latitude, double longitude) =>
+    launchUrl(googleMapsUri(latitude, longitude), mode: LaunchMode.externalApplication);

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -33,9 +34,11 @@ class _GoogleMapPreviewState extends State<GoogleMapPreview> {
   @override
   void initState() {
     super.initState();
-    _controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..loadRequest(_embedUri(widget.latitude, widget.longitude));
+    _controller = WebViewController();
+    // On the web the preview is an iframe, which runs JavaScript anyway; its
+    // controller doesn't implement setJavaScriptMode and throws if asked.
+    if (!kIsWeb) _controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+    _controller.loadRequest(_embedUri(widget.latitude, widget.longitude));
   }
 
   @override

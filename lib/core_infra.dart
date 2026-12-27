@@ -11,6 +11,7 @@ export 'src/errors/failure.dart';
 export 'src/localization/locale_cubit.dart';
 export 'src/location/google_map_preview.dart';
 export 'src/location/map_launcher.dart';
+export 'src/location/map_link.dart';
 export 'src/location/nominatim_geocoding_data_source.dart';
 export 'src/location/picked_location.dart';
 export 'src/modules/app_module.dart';
